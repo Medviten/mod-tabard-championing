@@ -8,8 +8,10 @@
 
 #
 #   TabardChampioning.Enable
-#       Wearing a faction's tabard, kills in a dungeon that aren't grey to you give that faction reputation, on top
-#       of what the creature already gives (Cataclysm's championing, for every faction tabard and every dungeon).
+#       Characters who turn it on (.championing on|off|status, or the WHE Options add-on; off by default, kept per
+#       character, which needs EnablePlayerSettings = 1) and wear a faction's tabard get that faction reputation
+#       for kills in dungeons and raids that aren't grey to them, on top of what the creature already gives
+#       (Cataclysm's championing, for every faction tabard).
 #       Default: 1
 #
 
@@ -17,11 +19,11 @@ TabardChampioning.Enable = 1
 
 #
 #   TabardChampioning.Raids
-#       Count kills in raids too.
-#       Default: 0
+#       Count kills in raids too (Cataclysm didn't).
+#       Default: 1
 #
 
-TabardChampioning.Raids = 0
+TabardChampioning.Raids = 1
 
 #
 #   TabardChampioning.UseRequiredReputation
@@ -33,12 +35,29 @@ TabardChampioning.Raids = 0
 TabardChampioning.UseRequiredReputation = 1
 
 #
-#   TabardChampioning.RepNormal / RepElite / RepBoss
-#       Reputation per kill of a normal creature, an elite, a dungeon boss, before the usual reputation rate,
-#       racial bonuses and the level penalty (Rate.Reputation.LowLevel.Kill) the core applies to kill reputation.
-#       Default: 5, 10, 100
+#   TabardChampioning.LiftReputationRequirements
+#       The championing tabards need no reputation to buy or wear (their RequiredReputationFaction is cleared when
+#       the server starts; the database is unchanged). Clients that cached the old item data show the old
+#       requirement until their item cache is cleared.
+#       Default: 1
 #
 
-TabardChampioning.RepNormal = 5
-TabardChampioning.RepElite = 10
-TabardChampioning.RepBoss = 100
+TabardChampioning.LiftReputationRequirements = 1
+
+#
+#   TabardChampioning.RepTrash / RepBoss                (normal dungeons)
+#   TabardChampioning.HeroicRepTrash / HeroicRepBoss    (heroic dungeons)
+#   TabardChampioning.RaidRepTrash / RaidRepBoss        (raids, every difficulty)
+#       Reputation per kill of a creature / a dungeon boss, before the usual reputation rate, racial bonuses and
+#       low-level penalty the core applies to kill reputation. The dungeon values are Cataclysm 4.3.4's (TDB
+#       creature_onkill_reward: trash 10 / 15 heroic, bosses 150 / 250 heroic); Cataclysm's raids gave none, so the
+#       raid values are the heroic dungeon ones.
+#       Default: 10, 150, 15, 250, 15, 250
+#
+
+TabardChampioning.RepTrash = 10
+TabardChampioning.RepBoss = 150
+TabardChampioning.HeroicRepTrash = 15
+TabardChampioning.HeroicRepBoss = 250
+TabardChampioning.RaidRepTrash = 15
+TabardChampioning.RaidRepBoss = 250
