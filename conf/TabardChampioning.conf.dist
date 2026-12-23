@@ -1,0 +1,44 @@
+[worldserver]
+
+###########################
+
+#  TabardChampioning
+
+###########################
+
+#
+#   TabardChampioning.Enable
+#       Wearing a faction's tabard, kills in a dungeon that aren't grey to you give that faction reputation, on top
+#       of what the creature already gives (Cataclysm's championing, for every faction tabard and every dungeon).
+#       Default: 1
+#
+
+TabardChampioning.Enable = 1
+
+#
+#   TabardChampioning.Raids
+#       Count kills in raids too.
+#       Default: 0
+#
+
+TabardChampioning.Raids = 0
+
+#
+#   TabardChampioning.UseRequiredReputation
+#       A tabard with no row in the world table `mod_tabard_championing` champions the faction it requires
+#       reputation with (city, Outland and WHE race tabards). 0: only the table's tabards.
+#       Default: 1
+#
+
+TabardChampioning.UseRequiredReputation = 1
+
+#
+#   TabardChampioning.RepNormal / RepElite / RepBoss
+#       Reputation per kill of a normal creature, an elite, a dungeon boss, before the usual reputation rate,
+#       racial bonuses and the level penalty (Rate.Reputation.LowLevel.Kill) the core applies to kill reputation.
+#       Default: 5, 10, 100
+#
+
+TabardChampioning.RepNormal = 5
+TabardChampioning.RepElite = 10
+TabardChampioning.RepBoss = 100
